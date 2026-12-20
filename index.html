@@ -23,10 +23,10 @@
   .star { position:absolute; background:#fff; border-radius:50%; opacity:.2; animation: twinkle var(--d, 3s) ease-in-out var(--delay, 0s) infinite; }
   .star.sp { border-radius:0; background:#fffbe0; clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); }
   @keyframes twinkle { 0%, 100% { opacity:.12; transform: scale(.55); } 50% { opacity:1; transform: scale(1.15); } }
-  #cloudBtn { position:relative; z-index:2; width:min(94vw, 600px); aspect-ratio: 600 / 440; border:0; background:none; padding:0; cursor:pointer;
+  #cloudBtn { position:relative; z-index:2; width:min(94vw, 1000px, calc(62vh * 1.5)); aspect-ratio: 1.5 / 1; border:0; background:none; padding:0; cursor:pointer;
               filter: drop-shadow(0 14px 18px rgba(63,143,220,.28)); animation: float 5s ease-in-out infinite; }
   #cloudBtn svg { position:absolute; inset:0; width:100%; height:100%; }
-  #cloudBtn .title { position:absolute; left:0; right:0; top:50%; transform: translateY(-50%); font-family:var(--fat); font-size: 60px; line-height:.85; color:#b8a2f3; text-shadow: 0 4px 0 #e9e0fc; white-space:nowrap; text-align:center; -webkit-text-stroke: .05em #b8a2f3; paint-order: stroke fill; }
+  #cloudBtn .title { position:absolute; left:0; right:0; top:52%; transform: translateY(-50%); font-family:var(--fat); font-size: 60px; line-height:.85; color:#c0adf6; text-shadow: 0.030em 0.000em 0 #8a6fe0, 0.028em 0.011em 0 #8a6fe0, 0.021em 0.021em 0 #8a6fe0, 0.011em 0.028em 0 #8a6fe0, 0.000em 0.030em 0 #8a6fe0, -0.011em 0.028em 0 #8a6fe0, -0.021em 0.021em 0 #8a6fe0, -0.028em 0.011em 0 #8a6fe0, -0.030em 0.000em 0 #8a6fe0, -0.028em -0.011em 0 #8a6fe0, -0.021em -0.021em 0 #8a6fe0, -0.011em -0.028em 0 #8a6fe0, -0.000em -0.030em 0 #8a6fe0, 0.011em -0.028em 0 #8a6fe0, 0.021em -0.021em 0 #8a6fe0, 0.028em -0.011em 0 #8a6fe0; white-space:nowrap; text-align:center; -webkit-text-stroke: .035em #c0adf6; paint-order: stroke fill; }
   #cloudBtn .line { display:inline-block; line-height:.85; }
   #cloudBtn:focus-visible { outline:4px solid #fff; outline-offset:6px; border-radius:40px; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -69,12 +69,21 @@
 <section class="screen on" id="s1">
   <div class="stars" id="stars" aria-hidden="true"></div>
     <button id="cloudBtn" type="button" aria-label="시작하기: 나는 어떤 고양이일까?">
-    <svg viewBox="0 0 600 440" aria-hidden="true">
+    <svg viewBox="30 0 536 420" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff"/><stop offset="72%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef6ff"/>
         </linearGradient>
       </defs>
+      <g fill="#d3d9e3" stroke="#d3d9e3" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+        <circle cx="130" cy="235" r="85"/>
+        <circle cx="225" cy="168" r="105"/>
+        <circle cx="345" cy="128" r="118"/>
+        <circle cx="460" cy="172" r="98"/>
+        <circle cx="490" cy="250" r="66"/>
+        <circle cx="300" cy="215" r="120"/>
+        <rect x="45" y="210" width="511" height="170" rx="85"/>
+      </g>
       <g fill="url(#cg)">
         <circle cx="130" cy="235" r="85"/>
         <circle cx="225" cy="168" r="105"/>
@@ -111,14 +120,16 @@
   var result = document.getElementById("result");
 
   // 구름 속 글자를 구름 폭의 약 80%로 키워요
-  var CLOUD_VISIBLE = 0.852; // 구름 그림이 버튼 폭에서 차지하는 비율
+  var CLOUD_VISIBLE = 0.95; // 구름 그림이 버튼 폭에서 차지하는 비율
   function fitCloud() {
     var btn = document.getElementById("cloudBtn"), t = document.getElementById("cloudTitle");
     if (!btn || !btn.clientWidth) return;
     t.style.fontSize = "100px";
     var widest = 0;
     Array.prototype.forEach.call(t.querySelectorAll(".line"), function (l) { widest = Math.max(widest, l.getBoundingClientRect().width); });
-    t.style.fontSize = (100 * btn.clientWidth * CLOUD_VISIBLE * 0.8 / widest) + "px";
+    var byWidth = 100 * btn.clientWidth * CLOUD_VISIBLE * 0.8 / widest; // 구름 폭의 80%
+    var byHeight = btn.clientHeight * 0.31;                             // 구름 높이를 넘지 않게
+    t.style.fontSize = Math.min(byWidth, byHeight) + "px";
   }
   window.addEventListener("resize", fitCloud);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCloud);
