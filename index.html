@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는 어떤 고양이? MBTI 고양이 테스트</title>
+<style>
+  :root { --bg:#fff7ee; --card:#ffffff; --ink:#4a3a33; --accent:#ff9f5a; --line:#f0dccb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Pretendard", "Noto Sans KR", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; text-align:center; }
+  h1 { font-size: 26px; margin: 8px 0 6px; }
+  p.sub { margin:0 0 20px; color:#8a7467; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+  .grid button { padding:12px 0; border:2px solid var(--line); background:var(--card); border-radius:12px; font-size:15px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .grid button:hover { border-color:var(--accent); }
+  .grid button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #result { margin-top:24px; background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 16px; min-height:120px; }
+  #result .hint { color:#a8968a; margin:36px 0; }
+  #result h2 { margin:8px 0 4px; font-size:24px; }
+  #result .mbti { display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:2px 12px; font-size:13px; font-weight:700; }
+  #result .desc { margin:8px 0 0; font-size:17px; }
+  .note { margin-top:16px; font-size:12px; color:#a8968a; line-height:1.6; }
+  .err { color:#c0392b; }
+  code { background:#f6ebe0; padding:1px 6px; border-radius:6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐾 나는 어떤 고양이?</h1>
+  <p class="sub">MBTI를 고르면 어울리는 고양이를 알려 줘요</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div id="result" aria-live="polite"><p class="hint">위에서 MBTI를 눌러 보세요</p></div>
+
+  <p class="note">
+    재미로 보는 결과예요. 고양이의 털 색과 성격이 이어진다는 과학적 근거는 약하다고 알려져 있어요.<br>
+    이 화면은 내가 만든 API <code>/api/cat?mbti=ENFP</code> 를 불러서 보여 줘요.
+  </p>
+</main>
+
+<script>
+  var MBTIS = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+  var grid = document.getElementById("grid");
+  var result = document.getElementById("result");
+
+  // 고양이 얼굴 그림 (털 색만 바꿔서 쓰는 간단한 SVG)
+  function catFace(color, id) {
+    var dark = (id === "tuxedo" || id === "black");
+    var eye = dark ? "#ffd54a" : "#3b2f2a";
+    var extra = "";
+    if (id === "tuxedo") extra = '<ellipse cx="60" cy="82" rx="14" ry="12" fill="#ffffff"/>';
+    if (id === "siamese") extra = '<ellipse cx="60" cy="76" rx="18" ry="14" fill="#6d4a3a" opacity="0.55"/>';
+    if (id === "mackerel") extra = '<path d="M44 38 L48 50 M60 34 L60 48 M76 38 L72 50" stroke="#4b5461" stroke-width="4" stroke-linecap="round"/>';
+    if (id === "cheese") extra = '<path d="M44 38 L48 50 M60 34 L60 48 M76 38 L72 50" stroke="#e88a24" stroke-width="4" stroke-linecap="round"/>';
+    if (id === "calico") extra = '<circle cx="42" cy="50" r="14" fill="#34343f"/><circle cx="80" cy="48" r="12" fill="#ffffff"/>';
+    return '<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="고양이 얼굴">' +
+      '<polygon points="18,50 22,12 50,34" fill="' + color + '" stroke="#4a3a33" stroke-width="3" stroke-linejoin="round"/>' +
+      '<polygon points="102,50 98,12 70,34" fill="' + color + '" stroke="#4a3a33" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="60" cy="68" rx="44" ry="38" fill="' + color + '" stroke="#4a3a33" stroke-width="3"/>' +
+      extra +
+      '<circle cx="44" cy="64" r="5" fill="' + eye + '"/><circle cx="76" cy="64" r="5" fill="' + eye + '"/>' +
+      '<path d="M55 76 Q60 82 65 76" stroke="#4a3a33" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<polygon points="56,72 64,72 60,77" fill="#ff8fa8"/>' +
+      '</svg>';
+  }
+
+  function showError(text) {
+    result.innerHTML = '<p class="err"></p>';
+    result.firstChild.textContent = text;
+  }
+
+  function pick(mbti, btn) {
+    Array.prototype.forEach.call(grid.children, function (b) { b.className = ""; });
+    btn.className = "on";
+    result.innerHTML = '<p class="hint">불러오는 중...</p>';
+    fetch("/api/cat?mbti=" + encodeURIComponent(mbti))
+      .then(function (res) {
+        if (!res.ok) throw new Error("서버 응답 " + res.status);
+        return res.json();
+      })
+      .then(function (d) {
+        result.innerHTML = catFace(d.color, d.cat) +
+          '<h2></h2><span class="mbti"></span><p class="desc"></p>';
+        result.querySelector("h2").textContent = d.name;
+        result.querySelector(".mbti").textContent = d.mbti;
+        result.querySelector(".desc").textContent = d.personality;
+      })
+      .catch(function (e) { showError("불러오지 못했어요: " + e.message); });
+  }
+
+  MBTIS.forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = m;
+    b.addEventListener("click", function () { pick(m, b); });
+    grid.appendChild(b);
+  });
+</script>
+</body>
+</html>
