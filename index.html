@@ -27,6 +27,7 @@
               filter: drop-shadow(0 14px 18px rgba(63,143,220,.28)); animation: float 5s ease-in-out infinite; }
   #cloudBtn svg { position:absolute; inset:0; width:100%; height:100%; }
   #cloudBtn .title { position:absolute; left:0; right:0; top:52%; transform: translateY(-50%); font-family:var(--fat); font-size: 60px; line-height:.85; color:#c0adf6; text-shadow: 0.030em 0.000em 0 #a08cec, 0.028em 0.011em 0 #a08cec, 0.021em 0.021em 0 #a08cec, 0.011em 0.028em 0 #a08cec, 0.000em 0.030em 0 #a08cec, -0.011em 0.028em 0 #a08cec, -0.021em 0.021em 0 #a08cec, -0.028em 0.011em 0 #a08cec, -0.030em 0.000em 0 #a08cec, -0.028em -0.011em 0 #a08cec, -0.021em -0.021em 0 #a08cec, -0.011em -0.028em 0 #a08cec, -0.000em -0.030em 0 #a08cec, 0.011em -0.028em 0 #a08cec, 0.021em -0.021em 0 #a08cec, 0.028em -0.011em 0 #a08cec; white-space:nowrap; text-align:center; -webkit-text-stroke: .035em #c0adf6; paint-order: stroke fill; }
+  #cloudBtn .hl { color:#a08cec; -webkit-text-stroke-color:#a08cec; }
   #cloudBtn .line { display:inline-block; line-height:.85; }
   #cloudBtn:focus-visible { outline:4px solid #fff; outline-offset:6px; border-radius:40px; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -94,7 +95,7 @@
         <rect x="45" y="210" width="511" height="170" rx="85"/>
       </g>
     </svg>
-    <span class="title" id="cloudTitle"><span class="line">나는 어떤</span><br><span class="line">고양이일까?</span></span>
+    <span class="title" id="cloudTitle"><span class="line">나는 어떤</span><br><span class="line"><span class="hl">고양이</span>일까?</span></span>
   </button>
   <button class="pinkBtn" id="startBtn" type="button">시작하기</button>
 </section>
@@ -103,14 +104,14 @@
 <section class="screen" id="s2">
   <h2 class="q">본인의 MBTI를 선택해주세요</h2>
   <div class="grid" id="grid"></div>
-  <p class="foot">결과는 재미로만 봐주세요~</p>
+  <button class="pinkBtn" id="homeBtn" type="button">시작화면으로 가기</button>
 </section>
 
 <!-- 3. 결과 -->
 <section class="screen" id="s3">
   <div id="result" aria-live="polite"></div>
   <button class="pinkBtn" id="againBtn" type="button">다시 해보기</button>
-  <p class="foot">재미로 보는 결과예요.</p>
+  <p class="foot">결과는 재미로만 봐주세요~</p>
 </section>
 
 <script>
@@ -261,6 +262,7 @@
   });
   document.getElementById("cloudBtn").addEventListener("click", function () { show("s2"); });
   document.getElementById("startBtn").addEventListener("click", function () { show("s2"); });
+  document.getElementById("homeBtn").addEventListener("click", function () { show("s1"); });
   document.getElementById("againBtn").addEventListener("click", function () { show("s2"); });
 </script>
 </body>
