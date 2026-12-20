@@ -28,6 +28,10 @@
   #cloudBtn svg { position:absolute; inset:0; width:100%; height:100%; }
   #cloudBtn .title { position:absolute; left:0; right:0; top:52%; transform: translateY(-50%); font-family:var(--fat); font-size: 60px; line-height:.85; color:#c0adf6; text-shadow: 0.030em 0.000em 0 #a08cec, 0.028em 0.011em 0 #a08cec, 0.021em 0.021em 0 #a08cec, 0.011em 0.028em 0 #a08cec, 0.000em 0.030em 0 #a08cec, -0.011em 0.028em 0 #a08cec, -0.021em 0.021em 0 #a08cec, -0.028em 0.011em 0 #a08cec, -0.030em 0.000em 0 #a08cec, -0.028em -0.011em 0 #a08cec, -0.021em -0.021em 0 #a08cec, -0.011em -0.028em 0 #a08cec, -0.000em -0.030em 0 #a08cec, 0.011em -0.028em 0 #a08cec, 0.021em -0.021em 0 #a08cec, 0.028em -0.011em 0 #a08cec; white-space:nowrap; text-align:center; -webkit-text-stroke: .035em #c0adf6; paint-order: stroke fill; }
   #cloudBtn .hl { color:#a08cec; -webkit-text-stroke-color:#a08cec; }
+  #cloudBtn .yang { position:relative; display:inline-block; }
+  #cloudBtn .yang::before, #cloudBtn .yang::after { content:""; position:absolute; top:var(--ear-top,.035em); width:var(--ear-w,.14em); height:var(--ear-h,.16em); background:#a08cec; pointer-events:none; }
+  #cloudBtn .yang::before { left:var(--ear-l,.025em); clip-path:polygon(0% 100%, 12% 0%, 100% 100%); }
+  #cloudBtn .yang::after  { left:var(--ear-r,.19em); clip-path:polygon(0% 100%, 88% 0%, 100% 100%); }
   #cloudBtn .line { display:inline-block; line-height:.85; }
   #cloudBtn:focus-visible { outline:4px solid #fff; outline-offset:6px; border-radius:40px; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -95,7 +99,7 @@
         <rect x="45" y="210" width="511" height="170" rx="85"/>
       </g>
     </svg>
-    <span class="title" id="cloudTitle"><span class="line">나는 어떤</span><br><span class="line"><span class="hl">고양이</span>일까?</span></span>
+    <span class="title" id="cloudTitle"><span class="line">나는 어떤</span><br><span class="line"><span class="hl">고<span class="yang">양</span>이</span>일까?</span></span>
   </button>
   <button class="pinkBtn" id="startBtn" type="button">시작하기</button>
 </section>
