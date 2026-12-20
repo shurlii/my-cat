@@ -60,26 +60,38 @@
     var OUT = "#4a4560";
     var eyeColor = { siamese: "#58a8ff", russianblue: "#4fcf8a", black: "#ffd54a", tuxedo: "#ffd54a" }[id] || "#3a3350";
     var earInner = "#ffc4d4";
-    var under = "", over = "";
+    var over = "", outline = "", earL = color, earR = color, sx = 1, sy = 1;
 
     if (id === "cheese") over = '<path d="M60 34 Q64 46 60 52 M74 32 Q76 44 72 50 M88 34 Q86 46 82 51" stroke="#e88a24" stroke-width="4.5" stroke-linecap="round" fill="none"/>';
     if (id === "mackerel") over = '<path d="M60 34 Q64 46 60 52 M74 32 Q76 44 72 50 M88 34 Q86 46 82 51" stroke="#4b5461" stroke-width="4.5" stroke-linecap="round" fill="none"/>';
     if (id === "tuxedo") over = '<ellipse cx="74" cy="92" rx="22" ry="17" fill="#fff"/><path d="M74 36 L74 62" stroke="#fff" stroke-width="9" stroke-linecap="round"/>';
     if (id === "siamese") over = '<ellipse cx="74" cy="84" rx="26" ry="20" fill="#6d4a3a" opacity="0.5"/>';
-    if (id === "calico") { color = "#ffffff"; over = '<path d="M20 70 Q16 40 38 34 Q56 32 62 48 Q56 60 40 58 Q30 66 20 70 Z" fill="#34343f"/><path d="M128 70 Q132 40 112 34 Q94 32 88 48 Q96 60 108 58 Q118 66 128 70 Z" fill="#f3a23c"/>'; }
+    if (id === "calico") {
+      color = "#ffffff"; earL = "#34343f"; earR = "#f3a23c";
+      over = '<clipPath id="faceClip"><ellipse cx="74" cy="76" rx="57" ry="47"/></clipPath>' +
+        '<g clip-path="url(#faceClip)">' +
+        '<path d="M10 20 L66 20 Q70 38 62 50 Q54 58 44 54 Q34 62 24 78 L10 78 Z" fill="#34343f"/>' +
+        '<path d="M82 20 L140 20 L140 100 Q130 108 124 96 Q122 80 112 70 Q104 60 100 52 Q88 48 82 20 Z" fill="#f3a23c"/>' +
+        '<ellipse cx="30" cy="104" rx="15" ry="11" fill="#f3a23c"/>' +
+        '<ellipse cx="104" cy="112" rx="12" ry="8" fill="#34343f"/>' +
+        '</g>';
+      outline = '<ellipse cx="74" cy="76" rx="58" ry="48" fill="none" stroke="' + OUT + '" stroke-width="3.5"/>';
+    }
+    if (id === "cheese") { sx = 1.13; sy = 0.95; }
     if (id === "siamese") earInner = "#a9826f";
 
     var face = "#ffffff";
     var cheek = "#ffb3c6";
     return '<svg viewBox="0 0 148 132" width="150" height="134" role="img" aria-label="고양이 얼굴">' +
+      '<g transform="translate(74 76) scale(' + sx + ' ' + sy + ') translate(-74 -76)">' +
       // 귀
-      '<path d="M18 62 Q16 18 30 14 Q48 18 58 36 Z" fill="' + color + '" stroke="' + OUT + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M130 62 Q132 18 118 14 Q100 18 90 36 Z" fill="' + color + '" stroke="' + OUT + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M18 62 Q16 18 30 14 Q48 18 58 36 Z" fill="' + earL + '" stroke="' + OUT + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M130 62 Q132 18 118 14 Q100 18 90 36 Z" fill="' + earR + '" stroke="' + OUT + '" stroke-width="3.5" stroke-linejoin="round"/>' +
       '<path d="M27 50 Q26 28 32 25 Q42 28 47 38 Z" fill="' + earInner + '"/>' +
       '<path d="M121 50 Q122 28 116 25 Q106 28 101 38 Z" fill="' + earInner + '"/>' +
       // 얼굴
       '<ellipse cx="74" cy="76" rx="58" ry="48" fill="' + color + '" stroke="' + OUT + '" stroke-width="3.5"/>' +
-      over +
+      over + outline +
       // 볼터치
       '<ellipse cx="34" cy="88" rx="9" ry="6" fill="' + cheek + '" opacity="0.8"/>' +
       '<ellipse cx="114" cy="88" rx="9" ry="6" fill="' + cheek + '" opacity="0.8"/>' +
@@ -93,7 +105,7 @@
       '<path d="M74 93 Q74 100 66 100 M74 93 Q74 100 82 100" stroke="' + OUT + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       // 수염
       '<path d="M18 80 L34 82 M18 92 L34 90 M130 80 L114 82 M130 92 L114 90" stroke="' + OUT + '" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>' +
-      '</svg>';
+      '</g></svg>';
   }
 
   function showError(text) {
